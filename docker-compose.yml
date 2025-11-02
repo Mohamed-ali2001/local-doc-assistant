@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: docai-api
+    ports:
+      - "8000:8000"
+    environment:
+      # IMPORTANT: tell the API how to reach Ollama
+      # on Linux, you may need to put your host IP here instead
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - LLM_MODEL=llama3
+    volumes:
+      # persist the Chroma DB outside the container
+      - ./chroma_db:/app/chroma_db
+
+  ui:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+    container_name: docai-ui
+    ports:
+      - "8501:8501"
+    environment:
+      # tell the UI where the API lives
+      - API_URL=http://api:8000/v1
+    depends_on:
+      - api

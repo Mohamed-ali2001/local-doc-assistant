@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+streamlit
+chromadb
+sentence-transformers
+pypdf
+python-dotenv
+mlflow
+requests
